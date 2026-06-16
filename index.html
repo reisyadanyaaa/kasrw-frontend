@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kas RW</title>
+</head>
+<body>
+    <h1>Kas RW</h1>
+
+    <button onclick="loadData()">Lihat Transaksi</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        const API = "http://127.0.0.1:8000";
+
+        async function loadData() {
+            const res = await fetch(`${API}/transaksi`);
+            const data = await res.json();
+
+            const list = document.getElementById("list");
+            list.innerHTML = "";
+
+            data.forEach(item => {
+                list.innerHTML += `
+                    <li>
+                        ${item.keterangan} -
+                        Rp ${item.jumlah}
+                    </li>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
